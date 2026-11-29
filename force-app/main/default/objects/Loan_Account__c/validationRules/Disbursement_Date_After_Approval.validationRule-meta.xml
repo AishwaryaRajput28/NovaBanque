@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disbursement_Date_After_Approval</fullName>
+    <active>true</active>
+    <description>Ensures the loan disbursement date is after the loan application approval date.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Disbursement_Date__c)),
+    NOT(ISBLANK(Application_Approval_Date__c)),
+    Disbursement_Date__c &lt;= Application_Approval_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Disbursement_Date__c</errorDisplayField>
+    <errorMessage>Disbursement Date must be after the Application Approval Date.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Credit Score" icon-name="standard:customer_360">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={hasScore}>
+                <div class="slds-align_absolute-center">
+                    <svg viewBox="0 0 200 120" width="260" height="156">
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#dddbda" stroke-width="16"></path>
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#0176d3" stroke-width="16"
+                              stroke-linecap="round" stroke-dasharray={dashArray}></path>
+                        <text x="100" y="92" text-anchor="middle" font-size="30" font-weight="bold">{score}</text>
+                        <text x="100" y="112" text-anchor="middle" font-size="12">{rating}</text>
+                    </svg>
+                </div>
+            </template>
+            <template lwc:else>
+                <p>No credit score yet. Click refresh to fetch one.</p>
+            </template>
+
+            <h3 class="slds-text-heading_small slds-m-top_small">Factors affecting your score</h3>
+            <ul class="slds-list_dotted">
+                <template for:each={factors} for:item="f">
+                    <li key={f}>{f}</li>
+                </template>
+            </ul>
+
+            <h3 class="slds-text-heading_small slds-m-top_small">How to improve</h3>
+            <ul class="slds-list_dotted">
+                <template for:each={tips} for:item="t">
+                    <li key={t}>{t}</li>
+                </template>
+            </ul>
+
+            <lightning-button class="slds-m-top_small" label="Refresh score" variant="brand"
+                              onclick={handleRefresh} disabled={isLoading}></lightning-button>
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Refreshing" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

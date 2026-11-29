@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="EMI Schedule" icon-name="standard:event">
+        <div class="slds-p-horizontal_medium">
+            <p class="slds-m-bottom_small">
+                <span class="slds-badge slds-theme_success">Paid: {paidCount}</span>
+                <span class="slds-badge slds-theme_error slds-m-left_x-small">Overdue: {overdueCount}</span>
+                <span class="slds-badge slds-theme_warning slds-m-left_x-small">Upcoming: {upcomingCount}</span>
+            </p>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <div style="overflow-x: auto;">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr><th>Due date</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="r">
+                            <tr key={r.Id}>
+                                <td><lightning-formatted-date-time value={r.Due_Date__c} year="numeric" month="short" day="2-digit" time-zone="UTC"></lightning-formatted-date-time></td>
+                                <td><lightning-formatted-number value={r.Amount__c} format-style="currency" currency-code="INR"></lightning-formatted-number></td>
+                                <td><lightning-formatted-number value={r.Principal__c} format-style="currency" currency-code="INR"></lightning-formatted-number></td>
+                                <td><lightning-formatted-number value={r.Interest__c} format-style="currency" currency-code="INR"></lightning-formatted-number></td>
+                                <td><span class={r.badgeClass}>{r.label}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </lightning-card>
+</template>

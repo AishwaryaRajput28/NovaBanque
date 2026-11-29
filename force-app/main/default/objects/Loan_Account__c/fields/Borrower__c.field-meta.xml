@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Borrower__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Borrower</label>
+    <referenceTo>Customer</referenceTo>
+    <relationshipLabel>Loan Accounts</relationshipLabel>
+    <relationshipName>Loan_Accounts</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

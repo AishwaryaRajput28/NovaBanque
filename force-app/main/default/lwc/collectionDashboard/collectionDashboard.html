@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="My Collections" icon-name="standard:case">
+        <lightning-button slot="actions" label="Refresh" onclick={handleRefresh}></lightning-button>
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col"><p class="slds-text-title">30 to 59 DPD</p><p class="slds-text-heading_large">{bucket30}</p></div>
+                <div class="slds-col"><p class="slds-text-title">60 to 89 DPD</p><p class="slds-text-heading_large">{bucket60}</p></div>
+                <div class="slds-col"><p class="slds-text-title">90+ DPD</p><p class="slds-text-heading_large">{bucket90}</p></div>
+            </div>
+            <p class="slds-m-bottom_x-small">
+                Collected today:
+                <lightning-formatted-number value={collected} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                of
+                <lightning-formatted-number value={dailyTarget} format-style="currency" currency-code="INR"></lightning-formatted-number>
+            </p>
+            <lightning-progress-bar value={progress} size="large"></lightning-progress-bar>
+            <div class="slds-m-top_medium">
+                <lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
+            </div>
+        </div>
+    </lightning-card>
+</template>

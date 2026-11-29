@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Amount_Limit</fullName>
+    <active>true</active>
+    <description>Prevents payments exceeding the EMI amount by more than 10%.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Payment_Amount__c)),
+    Payment_Amount__c &gt; Amount__c * 1.10
+)</errorConditionFormula>
+    <errorDisplayField>Payment_Amount__c</errorDisplayField>
+    <errorMessage>Payment cannot exceed the scheduled EMI amount by more than 10%.</errorMessage>
+</ValidationRule>
