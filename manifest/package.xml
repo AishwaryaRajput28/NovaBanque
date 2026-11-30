@@ -1,65 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-
+    <types><members>*</members><name>ApexClass</name></types>
+    <types><members>*</members><name>ApexTrigger</name></types>
+    <types><members>*</members><name>CustomObject</name></types>
+    <types><members>*</members><name>CustomTab</name></types>
+    <types><members>*</members><name>LightningComponentBundle</name></types>
     <types>
-        <members>CollectionDashboardController</members>
-        <members>EMIController</members>
-        <name>ApexClass</name>
-    </types>
-
-    <types>
-        <members>*</members>
-        <name>ApexTrigger</name>
-    </types>
-
-    <types>
-        <members>*</members>
-        <name>CustomObject</name>
-    </types>
-
-    <types>
-        <members>*</members>
-        <name>CustomTab</name>
-    </types>
-
-    <types>
-        <members>*</members>
-        <name>Flow</name>
-    </types>
-
-    <types>
-        <members>*</members>
-    <types>
-    <members>*</members>
-    <name>FlexiPage</name>
-</types>
+        <members>Bank_Customer_Record_Page</members>
+        <members>Loan_Account_Record_Page</members>
+        <members>Loan_Application_Record_Page</members>
+        <members>Home_Page_Default</members>
         <name>FlexiPage</name>
     </types>
-
     <types>
-        <members>*</members>
+        <members>Branch__c-Branch Layout</members>
+        <members>Collection_Case__c-Collection Case Layout</members>
+        <members>Customer__c-Customer Layout</members>
+        <members>EMI_Schedule__c-EMI Schedule Layout</members>
+        <members>Fixed_Deposit__c-Fixed Deposit Layout</members>
+        <members>Loan_Account__c-Loan Account Layout</members>
+        <members>Loan_Application__c-Loan Application Layout</members>
+        <members>Payment__c-Payment Layout</members>
         <name>Layout</name>
     </types>
-
     <types>
-        <members>*</members>
-        <name>LightningComponentBundle</name>
+        <members>EMI_Due_Reminder</members>
+        <members>Generate_EMI_Schedule_on_Sanction</members>
+        <members>Loan_Application_Wizard</members>
+        <members>Overdue_EMI_to_Collection_Case</members>
+        <members>Payment_Confirmation</members>
+        <name>Flow</name>
     </types>
-
     <types>
-        <members>*</members>
-        <name>PermissionSet</name>
-    </types>
-
-    <types>
-        <members>*</members>
+        <members>Customer__c</members>
+        <members>Loan_Application__c</members>
+        <members>EMI_Schedule__c</members>
+        <members>Payment__c</members>
+        <members>Collection_Case__c</members>
+        <members>Loan_Account__c</members>
         <name>Workflow</name>
     </types>
-
     <types>
-        <members>*</members>
+        <members>unfiled$public/Application_Received</members>
+        <members>unfiled$public/Sanction_Letter_Issued_1795879101170</members>
         <name>EmailTemplate</name>
     </types>
-
+    <types>
+        <members>Customer__c</members>
+        <members>Loan_Account__c</members>
+        <name>SharingRules</name>
+    </types>
+    <types>
+        <members>HO_Admin</members>
+        <members>Zonal_Manager</members>
+        <members>Branch_Manager</members>
+        <members>Relationship_Manager</members>
+        <members>Collection_Agent</members>
+        <name>Role</name>
+    </types>
+    <types>
+        <members>Pune_Branch_RMs</members>
+        <members>Pune_Collection_Agents</members>
+        <name>Group</name>
+    </types>
+    <types><members>KYC_Viewer</members><name>PermissionSet</name></types>
+    <types><members>CBS_Service</members><name>RemoteSiteSetting</name></types>
+    <types><members>Credit_Score_API</members><name>NamedCredential</name></types>
+    <types><members>Credit_Score_Credential</members><name>ExternalCredential</name></types>
     <version>62.0</version>
 </Package>

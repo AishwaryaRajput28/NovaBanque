@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Customer_to_Branch_RMs</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Share Customer to Branch RMs</label>
+        <sharedTo>
+            <group>Pune_Branch_RMs</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Branch_City__c</field>
+            <operation>equals</operation>
+            <value>Pune</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Share_Customers_with_Pune_RMs</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share Customers with Pune RMs</label>
+        <sharedTo>
+            <group>Pune_Branch_RMs</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Relationship_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

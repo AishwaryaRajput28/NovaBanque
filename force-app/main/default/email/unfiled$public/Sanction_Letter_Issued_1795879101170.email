@@ -1,0 +1,19 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="height: auto; min-height: auto;">Dear Customer,<br />
+<br />
+Congratulations! Your loan application has been approved.<br />
+<br />
+Application: {{{Loan_Application__c.Name}}}<br />
+Loan type: {{{Loan_Application__c.Type__c}}}<br />
+Sanctioned amount: {{{Loan_Application__c.Amount__c}}}<br />
+Tenure: {{{Loan_Application__c.Tenure__c}}} months<br />
+Interest rate: {{{Loan_Application__c.Interest_Rate__c}}}%<br />
+<br />
+Your EMI schedule has been generated, and you will receive reminders before each due date.<br />
+<br />
+Warm regards,<br />
+NovaBanque Customer Service</body>
+</html>
